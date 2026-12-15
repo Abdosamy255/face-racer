@@ -1,0 +1,19 @@
+# Our names and IDs: only on our computers
+team_names.py
+*.pdf
+
+# Python
+__pycache__/
+*.pyc
+
+# Frames and videos of people: keep them off GitHub (privacy and consent)
+test_data/
+recordings/
+
+# Made while playing / testing
+leaderboard.json
+sounds/
+results/
+
+# Files the Claude app puts in the folder
+Claude outputs/
