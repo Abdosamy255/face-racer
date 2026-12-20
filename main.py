@@ -92,7 +92,6 @@ def main():
         if game.state == "calibrate":
             for p in (1, 2):
                 steering[p].add_sample(faces[p])
-                smiles[p].add_sample(faces[p])
 
         if args.keyboard:
             inputs = keyboard_inputs(keys_down, now)
@@ -107,7 +106,6 @@ def main():
         if game.update(dt, inputs) == "calibrated":
             for p in (1, 2):
                 steering[p].finish_calibration()
-                smiles[p].finish_calibration()
             game.start_race()
 
         crops = {}

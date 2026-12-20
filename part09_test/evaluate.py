@@ -62,11 +62,9 @@ def run_session(folder):
 
         if t < config.CALIBRATION_S:                  # the first 2 s: calibration
             steering.add_sample(face)
-            smile.add_sample(face)
             continue
         if not calibrated:
             steering.finish_calibration()
-            smile.finish_calibration()
             calibrated = True
 
         steering.update(face)

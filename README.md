@@ -7,10 +7,22 @@ Two players sit side by side in front of one camera. Each one tilts their head t
 their car, and a smile fills the boost bar. Avoid the cones; the first car over the line wins.
 One player can race against the computer.
 
-## Run it
+## Requirements
+
+- **Python 3.10** (tested on 3.10 and 3.13)
+- **opencv-contrib-python 4.8 or newer** (the YuNet face detector, and the Haar smile detector,
+  which OpenCV 5 keeps only in the contrib package) and **numpy**.
+  If `opencv-python` is already installed, remove it first: `pip uninstall -y opencv-python`
+- A webcam (or use `--keyboard` to play without one)
 
 ```bash
 pip install -r requirements.txt
+```
+
+## Run it
+
+```bash
+python main.py --players 1      # the main command: 1 player against the computer
 python main.py                  # camera, 2 players
 python main.py --players 1      # 1 player against the computer
 python main.py --level 2        # level 1, 2 or 3
@@ -46,6 +58,7 @@ part09_test/                    9  Test lead
   evaluate.py                   step 3: accuracy, delay, speed -> results/summary.md
 part10_report/                  10 Report and risks
 tools/demo_screens.py           pictures of every screen for the report (part 10)
+tools/make_submission.py        builds the zip we hand in (part 10)
 ```
 
 ## The test (part 9)
@@ -57,10 +70,25 @@ python part09_test/label_tool.py test_data/session_01 --what smile
 python part09_test/evaluate.py
 ```
 
+**Test data and correct answers.** Every session folder `test_data/session_XX/` holds the
+200 frames (`frame_000.jpg` ...), `times.csv` (the time of each frame), and the correct
+answers labelled by hand: `labels_tilt.csv` (LEFT / STRAIGHT / RIGHT for every frame) and
+`labels_smile.csv` (yes / no for every frame). `evaluate.py` compares the program's answers
+with these and writes `results/summary.md`.
+
+## The zip we hand in
+
+```bash
+python tools/make_submission.py --team <team number> --leader "<team leader's name>"
+```
+
+It checks that the test data, labels, results, report (`part10_report/report.pdf`) and
+`team.txt` are all there, then makes `<team> - <leader> - Face Racer.zip`.
+
 ## Lab 7's expressions
 
-Part 3 measures the smile from the mouth (a smile makes the mouth wider than normal,
-compared to the distance between the eyes). If you copy your Lab 7 file next to `main.py`
+Part 3 finds the smile with OpenCV's Haar smile detector (`models/haarcascade_smile.xml`),
+on the lower half of the face after turning it upright with the eye angle. If you copy your Lab 7 file next to `main.py`
 as `lab7.py`, with a function `expressions(face_image)` that returns a dict with `"happy"`,
 part 3 uses it instead.
 

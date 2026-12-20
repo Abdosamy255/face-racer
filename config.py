@@ -30,7 +30,8 @@ SMILE_EVERY = 2               # run the smile check every 2 frames (stay fast)
 SMILE_AVERAGE = 4             # moving average over the last 4 smile values (Lab 7)
 SMILE_ON = 0.55               # average smile above this counts as smiling
 SMILE_FRAMES_NEEDED = 3       # Lab 4: smiling must last 3 checks in a row
-SMILE_RANGE = 0.12            # mouth-width change from neutral to a full smile
+SMILE_MODEL = "models/haarcascade_smile.xml"   # OpenCV's Haar smile detector
+SMILE_HITS_FULL = 120         # this many "smile" windows = smile value 1.0
 BOOST_FILL_PER_S = 0.45       # how fast smiling fills the boost bar
 BOOST_TIME_S = 2.0            # a full bar gives 2 seconds of boost
 BOOST_SPEED = 1.6             # boost makes the car 1.6x faster

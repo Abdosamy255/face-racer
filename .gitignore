@@ -1,6 +1,8 @@
 # Our names and IDs: only on our computers
 team_names.py
+team.txt
 *.pdf
+*.zip
 
 # Python
 __pycache__/
